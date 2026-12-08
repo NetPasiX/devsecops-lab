@@ -1,9 +1,10 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from flask import Flask
 
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"Hello DevSecOps!")
+app = Flask(__name__)
 
-HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+@app.route("/")
+def home():
+    return "Hello DevSecOps with Flask!"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8000)
